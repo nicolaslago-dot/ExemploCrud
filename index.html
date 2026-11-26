@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prática: Aviso Interativo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<!--//////////////////////////////////////////////////////////////-->
+  <!-- Título da prática: criar e gerenciar avisos para o mural da turma -->
+  <header>
+    <h1>Prática: Aviso Interativo</h1>
+    <p>Nesta prática, você vai criar e gerenciar avisos para o mural da turma.</p>
+  </header>
+<!--//////////////////////////////////////////////////////////////-->
+<!-- Título da parte: navegação entre o formulário e os posts publicados -->
+  <nav aria-label="Mural da turma" class="abas">
+    <button id="aba-editor" type="button" aria-pressed="true">Lançar post</button>
+    <button id="aba-posts" type="button" aria-pressed="false">Ver posts (<span id="contador-posts">0</span>)</button>
+  </nav>
+<!--//////////////////////////////////////////////////////////////-->
+
+  <main>
+<!--//////////////////////////////////////////////////////////////-->
+    <!-- Título da parte: área principal para criar e visualizar avisos -->
+    <section id="tela-editor" class="painel" aria-labelledby="titulo-editor">
+      <!-- Título da tarefa: preencher o título e a mensagem do novo post -->
+      <form id="formulario">
+        <h2 id="titulo-editor">Novo post</h2>
+
+        <!-- O for da label corresponde ao id do campo. -->
+        <label for="campo-titulo">Título</label>
+        <input id="campo-titulo" type="text" maxlength="60" placeholder="Encontro de jogos">
+
+        <label for="campo-mensagem">Mensagem</label>
+        <textarea id="campo-mensagem" rows="4" maxlength="240" placeholder="Escreva seu aviso aqui"></textarea>
+
+        <div class="acoes">
+          <button id="botao-publicar" type="submit">Publicar aviso</button>
+          <button id="botao-cancelar" class="secundario" type="button" hidden>Cancelar edição</button>
+        </div>
+      </form>
+
+      <!-- Título da tarefa: visualizar como ficará o aviso antes de publicá-lo -->
+      <section aria-labelledby="titulo-previa">
+        <h2 id="titulo-previa">Prévia do aviso</h2>
+        <article id="aviso" class="aviso">
+          <h3 id="titulo-aviso">Encontro de jogos</h3>
+          <p id="mensagem-aviso">Sexta-feira vamos compartilhar nossos jogos favoritos.</p>
+        </article>
+        <button id="botao-ocultar" class="secundario" type="button">Ocultar aviso</button>
+      </section>
+    </section>
+<!--//////////////////////////////////////////////////////////////-->
+
+<!--//////////////////////////////////////////////////////////////-->
+    <!-- Título da parte: lista dos avisos publicados -->
+    <section id="tela-posts" class="painel" aria-labelledby="titulo-posts" hidden>
+      <h2 id="titulo-posts">Posts publicados</h2>
+      <p id="lista-vazia">Nenhum post publicado ainda.</p>
+      <div id="lista-posts"></div>
+    </section>
+<!--//////////////////////////////////////////////////////////////-->
+
+<!--//////////////////////////////////////////////////////////////-->
+    <!-- Título da parte: mensagens de status e orientação para o usuário -->
+    <p id="status" role="status">Preencha os dois campos para publicar.</p>
+<!--//////////////////////////////////////////////////////////////-->
+  </main>
+
+<!--//////////////////////////////////////////////////////////////-->
+  <!-- Título da parte: modelo usado pelo JavaScript para criar cada post publicado -->
+  <!-- Na ETAPA 04, o JavaScript vai copiar este modelo para cada post. -->
+  <template id="modelo-post">
+    <article class="aviso">
+      <h3></h3>
+      <p></p>
+      <button class="botao-editar secundario" type="button" hidden>Editar</button>
+      <button class="botao-excluir secundario" type="button" hidden>Excluir</button>
+    </article>
+  </template>
+<!--//////////////////////////////////////////////////////////////-->
+</body>
+</html>
